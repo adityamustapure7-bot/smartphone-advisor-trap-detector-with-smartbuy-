@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartPhone Advisor &amp; Trap Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+  <div class="ambient-glow glow-red" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div>
+          <h1>SmartPhone Advisor <span class="brand-accent">&amp; Trap Detector</span></h1>
+          <p class="tagline">Universal India Catalog (₹5K – ₹4.5L) • 28 Brands • Automated Smart Trap &amp; TrueCost Engine</p>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="Primary navigation">
+        <a href="#finder-section" class="nav-link">Finder</a>
+        <a href="#catalog-section" class="nav-link">Catalog</a>
+        <a href="#battle-section" class="nav-link">Battle (<span id="compare-badge-count">2</span>)</a>
+        <a href="#imei-section" id="nav-imei-link" class="nav-link">IMEI Scanner</a>
+        <button type="button" id="open-advisor-header-btn" class="btn-ai-pill">
+          🤖 Goodphone AI
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <!-- SMART QUIZ & FILTER BAR -->
+    <section id="finder-section" class="glass-section" aria-labelledby="finder-title">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">SMART QUIZ &amp; FILTER BAR</span>
+          <h2 id="finder-title">Dial In Your Budget &amp; Primary Need</h2>
+        </div>
+        <div class="status-pills">
+          <span id="dataset-status-pill" class="pill-sync">⏳ Syncing Open Catalog...</span>
+          <span id="results-count-pill" class="pill-info">Loading...</span>
+          <button type="button" id="reset-filters-btn" class="btn-ghost">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="filter-grid">
+        <div class="filter-box">
+          <label for="search-input">Search or Analyze Any Phone Model</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Type any phone (e.g., Galaxy S9, iPhone 11, Lava Yuva, Xperia 1 VI)..."
+          />
+        </div>
+
+        <div class="filter-box">
+          <label for="brand-select">Brand</label>
+          <select id="brand-select">
+            <option value="ALL">All Brands</option>
+          </select>
+        </div>
+
+        <div class="filter-box">
+          <label for="sort-select">Sort By</label>
+          <select id="sort-select">
+            <option value="recommended">Top Recommended First</option>
+            <option value="antutu-desc">Highest AnTuTu v10 Score</option>
+            <option value="dxo-desc">Highest DXOMARK Camera</option>
+            <option value="price-asc">Effective Price: Low to High</option>
+            <option value="price-desc">Effective Price: High to Low</option>
+            <option value="clean-desc">Highest Clean UI Score</option>
+          </select>
+        </div>
+
+        <div class="filter-box budget-box">
+          <div class="budget-head">
+            <label for="budget-slider">Max Effective Budget</label>
+            <strong id="budget-value" class="budget-readout">₹4,50,000</strong>
+          </div>
+          <input
+            type="range"
+            id="budget-slider"
+            min="5000"
+            max="450000"
+            step="1000"
+            value="450000"
+          />
+          <div class="budget-presets" role="group" aria-label="Quick budget presets">
+            <button type="button" class="preset-btn" data-budget="15000">≤ ₹15K</button>
+            <button type="button" class="preset-btn" data-budget="30000">≤ ₹30K</button>
+            <button type="button" class="preset-btn" data-budget="60000">≤ ₹60K</button>
+            <button type="button" class="preset-btn" data-budget="120000">≤ ₹1.2L</button>
+            <button type="button" class="preset-btn" data-budget="250000">≤ ₹2.5L</button>
+            <button type="button" class="preset-btn active" data-budget="450000">All (₹4.5L)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="need-bar">
+        <span class="need-label">Primary Need:</span>
+        <div class="need-tabs" role="radiogroup" aria-label="Primary Need">
+          <button type="button" class="need-tab active" data-need="All" aria-pressed="true">🌐 All</button>
+          <button type="button" class="need-tab" data-need="Gaming" aria-pressed="false">🎮 Gaming</button>
+          <button type="button" class="need-tab" data-need="Camera" aria-pressed="false">📸 Camera</button>
+          <button type="button" class="need-tab" data-need="All-Rounder" aria-pressed="false">⚖️ All-Rounder</button>
+          <button type="button" class="need-tab" data-need="Parents/Simple" aria-pressed="false">🛡️ Parents/Simple</button>
+        </div>
+      </div>
+
+      <div id="top-recommended-banner" class="top-banner" aria-live="polite"></div>
+    </section>
+
+    <!-- PHONE CARDS CATALOG -->
+    <section id="catalog-section" class="catalog-section" aria-labelledby="catalog-title">
+      <div class="section-header compact">
+        <div>
+          <span class="eyebrow">VERIFIED DATABASE &amp; TRAP ALERTS</span>
+          <h2 id="catalog-title">Smartphone Lineup</h2>
+        </div>
+        <p class="catalog-hint">Check any 2 phones to compare in the Battle Arena below, or click <strong>TrueCost Calculator</strong> for net payable price.</p>
+      </div>
+      <div id="analyze-prompt-slot" class="analyze-prompt-slot hidden" aria-live="polite"></div>
+      <div id="phones-grid" class="phones-grid"></div>
+      <div id="catalog-pagination" class="catalog-pagination"></div>
+    </section>
+
+    <!-- SIDE-BY-SIDE BATTLE & VERDICT -->
+    <section id="battle-section" class="glass-section" aria-labelledby="battle-title">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">SIDE-BY-SIDE BATTLE &amp; PLAIN-ENGLISH VERDICT</span>
+          <h2 id="battle-title">Head-to-Head Showdown</h2>
+        </div>
+        <div class="battle-toolbar-actions">
+          <button type="button" id="swap-battle-btn" class="btn-ghost">⇄ Swap</button>
+          <button type="button" id="copy-whatsapp-btn" class="btn-whatsapp">📋 Copy WhatsApp Verdict</button>
+        </div>
+      </div>
+
+      <div class="battle-picker-row">
+        <div class="picker-col">
+          <label for="battle-search-a">Phone 1</label>
+          <div class="battle-search-wrap">
+            <input
+              type="text"
+              id="battle-search-a"
+              class="battle-search-input"
+              placeholder="Search any phone (e.g., iPhone 15, Redmi Note 7 Pro, S26 Ultra)..."
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="battle-dropdown-a"
+            />
+            <div id="battle-dropdown-a" class="battle-autocomplete hidden" role="listbox"></div>
+          </div>
+          <div id="battle-quick-a" class="quick-picks-bar" aria-label="Phone 1 quick picks">
+            <span class="qp-label">Quick Pick:</span>
+            <button type="button" class="quick-pick-pill" data-slot="0" data-phone="iPhone 15">iPhone 15</button>
+            <button type="button" class="quick-pick-pill" data-slot="0" data-phone="Samsung Galaxy S24 Ultra">S24 Ultra</button>
+            <button type="button" class="quick-pick-pill" data-slot="0" data-phone="OnePlus 12R">OnePlus 12R</button>
+            <button type="button" class="quick-pick-pill" data-slot="0" data-phone="iPhone 11">iPhone 11</button>
+          </div>
+        </div>
+
+        <div class="vs-pill" aria-hidden="true">VS</div>
+
+        <div class="picker-col">
+          <label for="battle-search-b">Phone 2</label>
+          <div class="battle-search-wrap">
+            <input
+              type="text"
+              id="battle-search-b"
+              class="battle-search-input"
+              placeholder="Search any phone (e.g., iQOO Neo 9 Pro, OnePlus 7T, Lava Agni 4)..."
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="battle-dropdown-b"
+            />
+            <div id="battle-dropdown-b" class="battle-autocomplete hidden" role="listbox"></div>
+          </div>
+          <div id="battle-quick-b" class="quick-picks-bar" aria-label="Phone 2 quick picks">
+            <span class="qp-label">Quick Pick:</span>
+            <button type="button" class="quick-pick-pill" data-slot="1" data-phone="iQOO Neo 9 Pro">iQOO Neo 9 Pro</button>
+            <button type="button" class="quick-pick-pill" data-slot="1" data-phone="Samsung Galaxy S26 Ultra">S26 Ultra</button>
+            <button type="button" class="quick-pick-pill" data-slot="1" data-phone="Redmi Note 7 Pro">Redmi Note 7 Pro</button>
+            <button type="button" class="quick-pick-pill" data-slot="1" data-phone="OnePlus 7T">OnePlus 7T</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="battle-verdict-banner" class="verdict-banner" aria-live="polite"></div>
+
+      <div class="table-scroll">
+        <table class="battle-table" aria-label="Side-by-side smartphone comparison">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th id="th-phone-a">Phone A</th>
+              <th id="th-phone-b">Phone B</th>
+            </tr>
+          </thead>
+          <tbody id="battle-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- IMEI CHECKER & AUTHENTICITY SCANNER -->
+    <section id="imei-section" class="glass-section" aria-labelledby="imei-title">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">IMEI CHECKER &amp; AUTHENTICITY SCANNER</span>
+          <h2 id="imei-title">Verify 15-Digit IMEI, TAC &amp; Official Status</h2>
+        </div>
+        <div class="status-pills">
+          <span class="pill-info">🛡️ Luhn + TAC + CEIR Check</span>
+        </div>
+      </div>
+
+      <form id="imei-form" class="imei-form" novalidate>
+        <div class="imei-label-row">
+          <label for="imei-input">Enter 15-Digit IMEI Number</label>
+          <span id="imei-tip" class="imei-tip">💡 Dial <strong>*#06#</strong> on any phone to get its 15-digit IMEI.</span>
+        </div>
+
+        <div class="imei-input-row">
+          <div class="imei-input-wrap">
+            <input
+              type="text"
+              id="imei-input"
+              class="imei-input"
+              inputmode="numeric"
+              maxlength="19"
+              placeholder="Enter 15-digit IMEI (e.g., 357148964182931)..."
+              autocomplete="off"
+              aria-describedby="imei-counter imei-tip"
+            />
+            <span id="imei-counter" class="imei-counter" aria-live="polite">0 / 15 digits</span>
+          </div>
+          <button type="submit" id="imei-scan-btn" class="btn-scan-imei">🔍 Scan IMEI</button>
+          <button type="button" id="imei-clear-btn" class="btn-ghost">Clear</button>
+        </div>
+      </form>
+
+      <div id="imei-samples" class="imei-samples-bar" aria-label="Sample IMEI quick tests">
+        <span class="qp-label">Try Real Sample IMEI:</span>
+        <button type="button" class="imei-sample-chip" data-imei="357148964182931">🍎 iPhone 16 Pro</button>
+        <button type="button" class="imei-sample-chip" data-imei="352846117391045">🌌 Samsung S24 Ultra</button>
+        <button type="button" class="imei-sample-chip" data-imei="863712046193823">⚡ OnePlus 13R</button>
+        <button type="button" class="imei-sample-chip" data-imei="357265094821954">📱 iPhone XS</button>
+      </div>
+
+      <div id="imei-result" class="imei-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- ASLI KHARCHA MODAL -->
+  <div id="asli-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-phone-name">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-main">
+          <div id="modal-phone-thumb" class="phone-thumb-box modal-thumb"></div>
+          <div>
+            <span class="eyebrow">TRUECOST CALCULATOR (ASLI KHARCHA)</span>
+            <h2 id="modal-phone-name">Phone Name</h2>
+          </div>
+        </div>
+        <button type="button" id="close-modal-btn" class="icon-close" aria-label="Close calculator">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="calc-row">
+          <span>Base Effective Price (MRP <span id="modal-mrp" class="mrp-strike"></span>)</span>
+          <strong id="modal-base-price">₹0</strong>
+        </div>
+
+        <!-- Sell Old Phone Suggestion & Redirect Section -->
+        <div class="sell-options-box">
+          <label class="calc-label">Sell Your Old Phone First (Get Higher Value)</label>
+          <p class="sell-hint">Check instant resale quote before exchanging:</p>
+          <div class="sell-links">
+            <a href="https://www.cashify.in/sell-old-mobile-phone" target="_blank" rel="noopener noreferrer" class="sell-btn cashify-btn" onclick="event.stopPropagation()">
+              Sell on Cashify ↗
+            </a>
+            <a href="https://ovantica.com/" target="_blank" rel="noopener noreferrer" class="sell-btn ovantica-btn" onclick="event.stopPropagation()">
+              Sell on Ovantica ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Exchange Offer / Old Phone Value Input -->
+        <div class="calc-input-group">
+          <div class="calc-input-head">
+            <label for="exchangeOfferInput" class="calc-label">Enter Exchange / Resale Value (₹)</label>
+            <strong id="modal-exchange-val" class="discount-minus">-₹0</strong>
+          </div>
+          <input
+            type="number"
+            id="exchangeOfferInput"
+            placeholder="e.g., 12000"
+            min="0"
+            step="500"
+            oninput="calculateTrueCost()"
+          />
+        </div>
+
+        <div id="modal-charger-row" class="calc-row charger-row">
+          <div>
+            <strong>In-Box Charger Check</strong>
+            <small id="modal-charger-note">Checking hidden trap...</small>
+          </div>
+          <strong id="modal-charger-cost">+₹0</strong>
+        </div>
+
+        <div class="asli-total-box">
+          <span>True Final Payable ("Asli Kharcha")</span>
+          <strong id="modal-final-price">₹0</strong>
+        </div>
+
+        <div id="modal-trap-reminder" class="trap-alert-box compact-trap"></div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modal-amazon-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-buy amazon">Buy on Amazon ↗</a>
+        <a id="modal-flipkart-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-buy flipkart">Buy on Flipkart ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECOND-HAND & REFURBISHED MARKET MODAL -->
+  <div id="used-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="used-modal-phone-name">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div class="modal-header-main">
+          <div id="used-modal-thumb" class="phone-thumb-box modal-thumb"></div>
+          <div>
+            <span class="eyebrow">SECOND-HAND &amp; REFURBISHED MARKET HUB</span>
+            <h2 id="used-modal-phone-name">Phone Name</h2>
+            <p id="used-modal-new-ref" class="used-new-ref">New Effective Price: ₹0</p>
+          </div>
+        </div>
+        <button type="button" id="close-used-modal-btn" class="icon-close" aria-label="Close second-hand hub">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <span class="used-section-label">Select Device Condition</span>
+          <div id="used-condition-tabs" class="condition-tabs" role="radiogroup" aria-label="Used phone condition">
+            <button type="button" class="cond-btn" data-condition="superb" aria-pressed="false">✨ Superb (Mint)</button>
+            <button type="button" class="cond-btn active" data-condition="good" aria-pressed="true">👍 Good (Minor Scratches)</button>
+            <button type="button" class="cond-btn" data-condition="fair" aria-pressed="false">🔧 Fair (Heavy Use)</button>
+          </div>
+        </div>
+
+        <div class="used-valuation-box">
+          <div>
+            <span id="used-val-label" class="used-val-label">Fair 2026 Used Price (<span id="used-retention-pct">50%</span> retention)</span>
+            <div class="used-price-row">
+              <strong id="used-price-range" class="used-price-range">₹0 – ₹0</strong>
+              <span id="used-savings-badge" class="used-savings-badge"></span>
+            </div>
+          </div>
+          <div id="used-overpriced-alert" class="overpriced-alert">
+            🚨 Overpriced Alert: Do not pay above <strong id="used-overpriced-cap">₹0</strong>
+          </div>
+        </div>
+
+        <div>
+          <span class="used-section-label">Trusted Second-Hand Buying Sources</span>
+          <div class="used-sources-grid">
+            <a id="used-link-cashify" href="#" target="_blank" rel="noopener noreferrer" class="btn-source cashify" onclick="event.stopPropagation()">
+              <span>🟢 Cashify</span><span>↗</span>
+            </a>
+            <a id="used-link-amazon" href="#" target="_blank" rel="noopener noreferrer" class="btn-source amazon-renewed" onclick="event.stopPropagation()">
+              <span>🟠 Amazon Renewed</span><span>↗</span>
+            </a>
+            <a id="used-link-flipkart" href="#" target="_blank" rel="noopener noreferrer" class="btn-source flipkart-refurb" onclick="event.stopPropagation()">
+              <span>🔵 Flipkart Refurbished</span><span>↗</span>
+            </a>
+            <a id="used-link-olx" href="#" target="_blank" rel="noopener noreferrer" class="btn-source olx" onclick="event.stopPropagation()">
+              <span>🟣 OLX India</span><span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="used-checklist-box">
+          <span class="used-section-label">🛡️ Second-Hand Trap Checklist (Tap to verify in person)</span>
+          <ul id="used-checklist-items" class="used-checklist"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING ASK AI ADVISOR -->
+  <button type="button" id="advisor-fab" class="advisor-fab" aria-expanded="false" aria-controls="advisor-panel">
+    <span>🤖</span>
+    <span>Goodphone AI</span>
+  </button>
+
+  <aside id="advisor-panel" class="advisor-panel hidden" aria-label="Goodphone AI Chat">
+    <div class="advisor-header">
+      <div>
+        <strong>Goodphone AI</strong>
+        <span class="advisor-sub">Context-Aware Expert • Specs, Battles, Traps &amp; Guides</span>
+      </div>
+      <div class="advisor-header-actions">
+        <button type="button" id="clear-advisor-btn" class="btn-clear-chat" title="Clear conversation">🗑️ Clear</button>
+        <button type="button" id="close-advisor-btn" class="icon-close" aria-label="Close AI Advisor">&times;</button>
+      </div>
+    </div>
+
+    <div class="advisor-prompts">
+      <button type="button" class="prompt-chip" data-query="Best gaming phone under ₹30k">🎮 Best gaming phone under ₹30k</button>
+      <button type="button" class="prompt-chip" data-query="Compare OnePlus 13 vs iQOO 13">⚔️ Compare OnePlus 13 vs iQOO 13</button>
+      <button type="button" class="prompt-chip" data-query="Full specs & traps of iPhone 16">📱 Full specs &amp; traps of iPhone 16</button>
+      <button type="button" class="prompt-chip" data-query="Why avoid UFS 2.2?">🧠 Why avoid UFS 2.2?</button>
+    </div>
+
+    <div id="advisor-messages" class="advisor-messages" aria-live="polite"></div>
+
+    <form id="advisor-form" class="advisor-form">
+      <input
+        type="text"
+        id="advisor-input"
+        placeholder="Ask specs, 'X vs Y', 'does it have a charger?', or 'what is OIS?'..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn-send">Send</button>
+    </form>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">Copied!</div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>SmartPhone Advisor &amp; Trap Detector • 100% Client-Side • Always verify final bank offer T&amp;Cs on Amazon/Flipkart.</p>
+    </div>
+  </footer>
+
+  <script src="phonesData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

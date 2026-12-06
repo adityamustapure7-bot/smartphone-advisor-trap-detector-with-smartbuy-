@@ -1,0 +1,9 @@
+# Core pipeline dependencies (pipeline also runs on Python 3.10+ stdlib fallbacks)
+requests>=2.31.0
+beautifulsoup4>=4.12.3
+lxml>=5.2.0
+
+# Backend API dependencies
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+
